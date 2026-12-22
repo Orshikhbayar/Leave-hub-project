@@ -1,0 +1,17 @@
+{% extends "accounts/base.html" %}
+{% block title %}Имэйлээ баталгаажуулах | LeaveHub{% endblock %}
+{% block content %}
+<section class="card auth-card mx-auto w-100" style="max-width: 32rem">
+    <div class="card-body p-4 p-md-5 text-center">
+        <h1 class="h4 mb-3">Имэйлээ баталгаажуулна уу</h1>
+        <p class="text-secondary mb-4">
+            Баталгаажуулах нэг удаагийн холбоосыг ажлын имэйл рүү илгээлээ.
+            Холбоос 24 цагийн дараа хүчингүй болно.
+        </p>
+        <p class="small text-secondary">
+            Туршилтын орчинд имэйл илгээгдэхгүй; холбоос Django-ийн console дээр харагдана.
+        </p>
+        <a class="btn btn-navy w-100 py-2 mt-2" href="{% url 'accounts:login' %}">Нэвтрэх хэсэг</a>
+    </div>
+</section>
+{% endblock %}

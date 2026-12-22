@@ -1,0 +1,52 @@
+{% extends "accounts/base.html" %}
+{% block title %}{{ title }} | LeaveHub{% endblock %}
+{% block content %}
+<section class="card auth-card mx-auto w-100" style="max-width: 58rem">
+    <div class="card-body p-4 p-md-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <a class="small text-decoration-none" href="{% url 'accounts:home' %}">← Нүүр рүү буцах</a>
+                <h1 class="h4 mt-3 mb-0">{{ title }}</h1>
+            </div>
+            {% if title == 'Миний хүсэлтүүд' %}
+                <a class="btn btn-navy" href="{% url 'accounts:create_leave_request' %}">Шинэ хүсэлт</a>
+            {% endif %}
+        </div>
+        {% if leave_requests %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            {% if title != 'Миний хүсэлтүүд' %}<th>Ажилтан</th>{% endif %}
+                            <th>Төрөл</th>
+                            <th>Хугацаа</th>
+                            <th>Хуваарийн хоног</th>
+                            <th>Төлөв</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in leave_requests %}
+                            <tr>
+                                {% if title != 'Миний хүсэлтүүд' %}<td>{{ item.employee.full_name }}</td>{% endif %}
+                                <td>{{ item.leave_type.name_mn }}</td>
+                                <td class="text-nowrap">{{ item.start_date }} – {{ item.end_date }}</td>
+                                <td>{{ item.calculated_days }}</td>
+                                <td>
+                                    {{ item.get_status_display }}
+                                    {% if item.status == 'PENDING' %}
+                                        <div class="small text-secondary">{{ item.get_approval_stage_display }}</div>
+                                    {% endif %}
+                                </td>
+                                <td><a href="{% url 'accounts:leave_request_detail' item.pk %}">Дэлгэрэнгүй</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-secondary mb-0">{{ empty_message }}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

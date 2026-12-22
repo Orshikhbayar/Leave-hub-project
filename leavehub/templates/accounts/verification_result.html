@@ -1,0 +1,20 @@
+{% extends "accounts/base.html" %}
+{% block title %}Баталгаажуулалт | LeaveHub{% endblock %}
+{% block content %}
+<section class="card auth-card mx-auto w-100" style="max-width: 30rem">
+    <div class="card-body p-4 p-md-5 text-center">
+        {% if success %}
+            <h1 class="h4 mb-3">Имэйл баталгаажлаа</h1>
+            <p class="text-secondary mb-4">Бүртгэл идэвхжлээ. Одоо системд нэвтэрч болно.</p>
+            <a class="btn btn-navy w-100 py-2" href="{% url 'accounts:login' %}">Нэвтрэх</a>
+        {% else %}
+            <h1 class="h4 mb-3">Холбоос хүчингүй</h1>
+            <p class="text-secondary mb-4">
+                Холбоос хугацаа дууссан, өмнө ашиглагдсан эсвэл ажилтны бүртгэл идэвхгүй байна.
+                Хүний нөөцтэй холбогдоно уу.
+            </p>
+            <a class="btn btn-outline-secondary w-100 py-2" href="{% url 'accounts:register' %}">Бүртгэл рүү буцах</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

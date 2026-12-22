@@ -1,0 +1,67 @@
+{% extends "accounts/base.html" %}
+{% block title %}Чөлөөний хүсэлт | LeaveHub{% endblock %}
+{% block content %}
+<section class="card auth-card mx-auto w-100" style="max-width: 48rem">
+    <div class="card-body p-4 p-md-5">
+        <a class="small text-decoration-none" href="{{ back_url }}">← Хүсэлтүүд рүү буцах</a>
+        <h1 class="h4 mt-3 mb-4">{{ leave_request.leave_type.name_mn }}</h1>
+        <dl class="row">
+            {% if employee.role != 'EMPLOYEE' or leave_request.employee_id != employee.pk %}
+                <dt class="col-sm-4 text-secondary fw-normal">Ажилтан</dt>
+                <dd class="col-sm-8">{{ leave_request.employee.full_name }} ({{ leave_request.employee.employee_id }})</dd>
+            {% endif %}
+            <dt class="col-sm-4 text-secondary fw-normal">Хугацаа</dt>
+            <dd class="col-sm-8">{{ leave_request.start_date }} – {{ leave_request.end_date }}</dd>
+            <dt class="col-sm-4 text-secondary fw-normal">Шалтгаан</dt>
+            <dd class="col-sm-8">{{ leave_request.reason|linebreaksbr }}</dd>
+            <dt class="col-sm-4 text-secondary fw-normal">Хуваариар тооцсон хоног</dt>
+            <dd class="col-sm-8">{{ leave_request.calculated_days }}</dd>
+            {% if leave_request.approved_days is not None %}
+                <dt class="col-sm-4 text-secondary fw-normal">HR баталсан хоног</dt>
+                <dd class="col-sm-8">{{ leave_request.approved_days }}</dd>
+            {% endif %}
+            <dt class="col-sm-4 text-secondary fw-normal">Төлөв</dt>
+            <dd class="col-sm-8">
+                {{ leave_request.get_status_display }}
+                {% if leave_request.status == 'PENDING' %} · {{ leave_request.get_approval_stage_display }}{% endif %}
+            </dd>
+        </dl>
+
+        <h2 class="h6 mt-4">Шийдвэрийн түүх</h2>
+        {% if leave_request.approval_records.all %}
+            <ul class="list-group mb-4">
+                {% for record in leave_request.approval_records.all %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between gap-3">
+                            <strong>{{ record.get_stage_display }} · {{ record.get_decision_display }}</strong>
+                            <span class="small text-secondary text-nowrap">{{ record.decided_at }}</span>
+                        </div>
+                        <div class="small text-secondary">{{ record.approver.email }}</div>
+                        {% if record.approved_days is not None %}<div>HR баталсан: {{ record.approved_days }} хоног</div>{% endif %}
+                        {% if record.comments %}<div class="mt-1">{{ record.comments|linebreaksbr }}</div>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="small text-secondary mb-4">Шийдвэр хараахан бүртгэгдээгүй байна.</p>
+        {% endif %}
+
+        {% if can_decide %}
+            <hr>
+            <h2 class="h5 mb-3">
+                {% if is_hr_approval %}HR-ийн эцсийн шийдвэр{% else %}Шууд удирдлагын шийдвэр{% endif %}
+            </h2>
+            {% if is_hr_approval %}
+                <p class="small text-secondary">
+                    Системийн тооцоог лавлагаа болгон ашиглана уу. Эцэслэн тооцох хоногийг HR батална.
+                </p>
+            {% endif %}
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% include "accounts/_form_fields.html" %}
+                <button class="btn btn-navy w-100 py-2 mt-2" type="submit">Шийдвэр хадгалах</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

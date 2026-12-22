@@ -1,0 +1,63 @@
+{% extends "accounts/base.html" %}
+{% block title %}Нүүр | LeaveHub{% endblock %}
+{% block content %}
+<section class="card auth-card mx-auto w-100" style="max-width: 34rem">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="h4 mb-2">Тавтай морилно уу</h1>
+        {% if employee %}
+            <p class="text-secondary mb-1">{{ employee.full_name }}</p>
+            <p class="text-secondary mb-4">{{ employee.get_role_display }} · {{ employee.department }}</p>
+            <div class="rounded-3 bg-light p-3 mb-4">
+                <div class="small text-secondary">Ээлжийн амралтын үлдэгдэл</div>
+                {% if balance %}
+                    <div class="fs-3 fw-semibold">{{ balance.remaining_days }} өдөр</div>
+                    <div class="small text-secondary">
+                        {{ balance.as_of_date }}-ны байдлаар
+                        (олгосон {{ balance.entitlement_days }}, ашигласан {{ balance.used_days }})
+                    </div>
+                {% else %}
+                    <div class="text-secondary">Үлдэгдлийн мэдээлэл бүртгэгдээгүй байна.</div>
+                {% endif %}
+            </div>
+            <div class="d-grid gap-2 mb-4">
+                <a class="btn btn-navy py-2" href="{% url 'accounts:create_leave_request' %}">Чөлөөний хүсэлт гаргах</a>
+                <a class="btn btn-outline-secondary py-2" href="{% url 'accounts:my_leave_requests' %}">Миний хүсэлтүүд</a>
+                <a class="btn btn-outline-secondary py-2" href="{% url 'accounts:leave_balance' %}">Үлдэгдлийн дэлгэрэнгүй</a>
+                {% if employee.role == 'MANAGER' or employee.role == 'ADMIN' %}
+                    <a class="btn btn-outline-secondary py-2" href="{% url 'accounts:manager_leave_requests' %}">Миний багийн хүсэлтүүд</a>
+                {% endif %}
+                {% if employee.role == 'HR' %}
+                    <a class="btn btn-outline-secondary py-2" href="{% url 'accounts:hr_dashboard' %}">HR дашбоард</a>
+                    <a class="btn btn-outline-secondary py-2" href="{% url 'accounts:hr_leave_requests' %}">HR-ийн хүсэлтүүд</a>
+                {% endif %}
+                {% if employee.role == 'PAYROLL' %}
+                    <a class="btn btn-outline-secondary py-2" href="{% url 'accounts:export_approved_requests' %}">Эцэслэн батлагдсан хүсэлт татах (Excel)</a>
+                {% endif %}
+            </div>
+            <h2 class="h6">Сүүлд гаргасан хүсэлтүүд</h2>
+            {% if own_requests %}
+                <ul class="list-group list-group-flush mb-4">
+                    {% for leave_request in own_requests %}
+                        <li class="list-group-item px-0 d-flex justify-content-between gap-3">
+                            <a href="{% url 'accounts:leave_request_detail' leave_request.pk %}">
+                                {{ leave_request.leave_type.name_mn }} · {{ leave_request.start_date }}
+                            </a>
+                            <span class="text-secondary text-nowrap">{{ leave_request.get_status_display }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="small text-secondary mb-4">Одоогоор хүсэлт байхгүй.</p>
+            {% endif %}
+        {% else %}
+            <p class="text-secondary mb-4">{{ request.user.email }}</p>
+            <p class="small text-secondary mb-4">Ажилтны эрхийн бүртгэл холбогдоогүй байна. Хүний нөөцтэй холбогдоно уу.</p>
+        {% endif %}
+        <p class="small text-secondary">Таны эрхийг ажилтны үндсэн бүртгэлээс авна.</p>
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-secondary w-100 py-2" type="submit">Системээс гарах</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

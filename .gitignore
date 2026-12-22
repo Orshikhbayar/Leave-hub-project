@@ -1,0 +1,38 @@
+# Нууц тохиргоо
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Python орчин
+.venv/
+venv/
+env/
+
+# Python түр файлууд
+__pycache__/
+*.pyc
+*.pyo
+
+# Өгөгдлийн сан
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Хэрэглэгчийн хавсаргасан файл
+media/
+
+# Серверийн бүртгэл
+*.log
+logs/
+
+# Туршилтын түр файлууд
+.pytest_cache/
+.coverage
+
+# Mac болон Windows
+.DS_Store
+Thumbs.db
+# Excel temporary files
+~$*

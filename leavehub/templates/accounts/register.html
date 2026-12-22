@@ -1,0 +1,18 @@
+{% extends "accounts/base.html" %}
+{% block title %}Ажилтны бүртгэл | LeaveHub{% endblock %}
+{% block content %}
+<section class="card auth-card mx-auto w-100" style="max-width: 32rem">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="h4 mb-2">Ажилтны бүртгэл</h1>
+        <p class="text-secondary mb-4">Байгууллагын үндсэн бүртгэлд байгаа ажлын имэйлээ ашиглана уу.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "accounts/_form_fields.html" %}
+            <button class="btn btn-navy w-100 py-2 mt-2" type="submit">Бүртгүүлэх</button>
+        </form>
+        <p class="text-center text-secondary small mt-4 mb-0">
+            Бүртгэлтэй юу? <a href="{% url 'accounts:login' %}">Нэвтрэх</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

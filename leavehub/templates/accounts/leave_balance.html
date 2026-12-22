@@ -1,0 +1,28 @@
+{% extends "accounts/base.html" %}
+{% block title %}Миний амралтын үлдэгдэл | LeaveHub{% endblock %}
+{% block content %}
+<section class="card auth-card mx-auto w-100" style="max-width: 34rem">
+    <div class="card-body p-4 p-md-5">
+        <a class="small text-decoration-none" href="{% url 'accounts:home' %}">← Нүүр рүү буцах</a>
+        <h1 class="h4 mt-3 mb-1">Миний амралтын үлдэгдэл</h1>
+        <p class="text-secondary mb-4">{{ employee.full_name }} · {{ employee.employee_id }}</p>
+        {% if balance %}
+            <div class="rounded-3 bg-light p-4">
+                <div class="display-5 fw-semibold">{{ balance.remaining_days }}</div>
+                <div class="text-secondary">үлдсэн өдөр</div>
+                <hr>
+                <dl class="row mb-0">
+                    <dt class="col-7 text-secondary fw-normal">Олгогдсон өдөр</dt>
+                    <dd class="col-5 text-end">{{ balance.entitlement_days }}</dd>
+                    <dt class="col-7 text-secondary fw-normal">Ашигласан өдөр</dt>
+                    <dd class="col-5 text-end">{{ balance.used_days }}</dd>
+                    <dt class="col-7 text-secondary fw-normal">Тооцсон огноо</dt>
+                    <dd class="col-5 text-end">{{ balance.as_of_date }}</dd>
+                </dl>
+            </div>
+        {% else %}
+            <div class="alert alert-info mb-0">Амралтын үлдэгдлийн мэдээлэл одоогоор бүртгэгдээгүй байна.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
